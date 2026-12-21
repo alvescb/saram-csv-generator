@@ -93,9 +93,16 @@ secoes.forEach(section => {
             mostrarMSG("Preencha todos os campos !", campoVazio);
             return;
         }
+       
+        const campoInvalido = [designacao, local,legislacao].find(c => c && c.value.includes(";"));
+        if (campoInvalido) {
+            setMensagem("");
+            mostrarMSG("Não use ponto e vírgula (;) nos campos.", campoInvalido);
+            return;
+        }
 
         // SARAM: somente números, separados por espaços e/ou vírgulas
-        const saramValor = saram.value.trim().split(/[\s,]+/).filter(s => s !== "");
+        const saramValor = [ ...new Set (saram.value.trim().split(/[\s,]+/).filter(s => s !== ""))];
         if (!saramValor.every(s => /^\d+$/.test(s))) {
             setMensagem("");
             mostrarMSG("O campo SARAM deve conter apenas números.", saram);
@@ -117,13 +124,19 @@ secoes.forEach(section => {
         //[saram, designacao, local, data, legislacao].forEach(c => { if (c) c.value = ""; });
     });
 
-    $(".copiar").addEventListener("click", () => {
+    $(".copiar").addEventListener("click", async () => {
         if (resultado.textContent === "") {
             setMensagem("Nenhum CSV gerado para copiar.", "msg-erro");
-        } else {
-            navigator.clipboard.writeText(resultado.textContent);
-            setMensagem("CSV copiado para a área de transferência!", "msg-sucesso");
+            return;
+        }  
+        try{
+        await navigator.clipboard.writeText(resultado.textContent);
+             setMensagem("CSV copiado para a área de transferência!", "msg-sucesso");
         }
+       catch {
+           setMensagem("Não foi possivel copiar o CSV", "msg-erro");
+       }
+        
     });
 
     $(".limpar").addEventListener("click", () => {
