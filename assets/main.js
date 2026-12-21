@@ -84,7 +84,8 @@ secoes.forEach(section => {
         if (tipo) mensagem.classList.add(tipo);
     }
 
-    $(".btn:not(.copiar):not(.limpar)").addEventListener("click", () => {
+    $(".formulario").addEventListener("submit", (e) => {
+        e.preventDefault();
         // valida campos vazios (ignora os que não existem nesta tela)
         const campoVazio = [saram, designacao, local, data, legislacao].find(c => c && c.value.trim() === "");
         
