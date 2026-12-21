@@ -112,7 +112,7 @@ secoes.forEach(section => {
         setMensagem("");
 
         // limpa os inputs após gerar
-        [saram, designacao, local, data, legislacao].forEach(c => { if (c) c.value = ""; });
+        //[saram, designacao, local, data, legislacao].forEach(c => { if (c) c.value = ""; });
     });
 
     $(".copiar").addEventListener("click", () => {
@@ -125,11 +125,8 @@ secoes.forEach(section => {
     });
 
     $(".limpar").addEventListener("click", () => {
-        if (resultado.textContent !== "") {
-            resultado.textContent = "";
-            setMensagem("CSV limpo.", "msg-sucesso");
-        } else {
-            setMensagem("");
-        }
+        [saram, designacao, local, data, legislacao].forEach(c => { if (c) c.value = ""; });
+        resultado.textContent = "";
+        setMensagem("Campos Limpos !.", "msg-sucesso");
     });
 });
