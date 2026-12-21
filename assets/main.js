@@ -90,7 +90,7 @@ secoes.forEach(section => {
         
         if (campoVazio) {   
             setMensagem("");
-            mostrarMSG("Preencha todos os campos !", campoVazio);
+            mostrarMSG("Preencha todos os campos!", campoVazio);
             return;
         }
        
@@ -119,9 +119,6 @@ secoes.forEach(section => {
 
         resultado.textContent = csv[section.dataset.tipo];
         setMensagem("");
-
-        // limpa os inputs após gerar
-        //[saram, designacao, local, data, legislacao].forEach(c => { if (c) c.value = ""; });
     });
 
     $(".copiar").addEventListener("click", async () => {
@@ -134,7 +131,7 @@ secoes.forEach(section => {
              setMensagem("CSV copiado para a área de transferência!", "msg-sucesso");
         }
        catch {
-           setMensagem("Não foi possivel copiar o CSV", "msg-erro");
+           setMensagem("Não foi possivel copiar o CSV.", "msg-erro");
        }
         
     });
@@ -142,6 +139,6 @@ secoes.forEach(section => {
     $(".limpar").addEventListener("click", () => {
         [saram, designacao, local, data, legislacao].forEach(c => { if (c) c.value = ""; });
         resultado.textContent = "";
-        setMensagem("Campos Limpos !.", "msg-sucesso");
+        setMensagem("Campos Limpos.", "msg-sucesso");
     });
 });
