@@ -86,9 +86,11 @@ secoes.forEach(section => {
 
     $(".btn:not(.copiar):not(.limpar)").addEventListener("click", () => {
         // valida campos vazios (ignora os que não existem nesta tela)
-        if ([saram, designacao, local, data, legislacao].some(c => c && c.value.trim() === "")) {
+        const campoVazio = [saram, designacao, local, data, legislacao].find(c => c && c.value.trim() === "");
+        
+        if (campoVazio) {   
             setMensagem("");
-            mostrarMSG("Preencha todos os campos !", saram);
+            mostrarMSG("Preencha todos os campos !", campoVazio);
             return;
         }
 
