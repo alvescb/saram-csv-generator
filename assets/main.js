@@ -136,9 +136,12 @@ secoes.forEach(section => {
         
     });
 
-    $(".limpar").addEventListener("click", () => {
-        [saram, designacao, local, data, legislacao].forEach(c => { if (c) c.value = ""; });
-        resultado.textContent = "";
-        setMensagem("Campos Limpos.", "msg-sucesso");
+   $(".limpar").addEventListener("click", () => {
+    const campos = [saram, designacao, local, data, legislacao];
+    const temAlgo = resultado.textContent !== "" || campos.some(c => c && c.value !== "");
+
+    campos.forEach(c => { if (c) c.value = ""; });
+    resultado.textContent = "";
+    setMensagem(temAlgo ? "Campos limpos." : "", "msg-sucesso");
     });
 });
